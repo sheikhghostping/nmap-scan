@@ -1,0 +1,70 @@
+Task 1: Scan Your Local Network for Open Ports
+🎯 Objective
+Discover open ports on devices in your local network to identify active services and assess potential security risks.
+
+🔧 Tools Needed
+Nmap – Free network scanner
+
+Wireshark (optional) – For packet-level analysis
+
+Step-by-Step Mini Guide
+1. Install Nmap
+Download from the official Nmap site
+
+On Linux:
+
+bash
+sudo apt install nmap
+
+Find Your Local IP Range
+Run:
+
+Windows: ipconfig
+
+Linux/macOS: ifconfig or ip a
+
+Example: If your IP is 192.168.1.5, your subnet is likely 192.168.1.0/24
+
+3. Run a TCP SYN Scan
+bash
+nmap -sS 192.168.1.0/24
+
+This stealth scan checks for open TCP ports across all devices in your subnet
+
+4. Note IP Addresses and Open Ports
+Look for:
+
+Active hosts
+
+Open ports (e.g., 22 for SSH, 80 for HTTP)
+
+Service banners (if available)
+
+5. Optional: Analyze with Wireshark
+Start Wireshark before scanning
+
+Use filters like ip.addr == 192.168.1.X or tcp.port == 80 to inspect traffic
+
+6. Research Common Services
+Use nmap -sV to detect service versions
+
+Look up ports on:
+
+IANA Port Registry
+
+Exploit Database
+
+7. Identify Potential Security Risks
+Watch for:
+
+Unsecured services (e.g., Telnet)
+
+Outdated software
+
+Unexpected open ports
+
+8. Save Scan Results
+bash
+nmap -sS 192.168.1.0/24 -oN scan.txt      # Save as plain text
+nmap -sS 192.168.1.0/24 -oX scan.xml      # Save as XML
+nmap -sS 192.168.1.0/24 -oA scan_results  # Save in all formats
